@@ -1,0 +1,70 @@
+#VRML_SIM R2025a utf8
+
+# nao_garden_stage.wbt
+# Author: Aavayz Ahmed Khan
+# Date: April 2026
+#
+# Webots world file for the NAO garden dance routine.
+# Uses an outdoor forest/garden background with a flat grass floor,
+# giving the performance a natural open-air feel distinct from
+# both the stadium and indoor stage environments used in other projects.
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/SandyGround.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/softbank/nao/protos/Nao.proto"
+
+WorldInfo {
+  info [
+    "NAO Humanoid Robot Dance Routine — Outdoor Garden"
+    "Author: Aavayz Ahmed Khan — University of Hertfordshire"
+    "5-movement choreographed routine in a garden environment."
+    "Movements: Tai Chi, Oscillating Turns, Double Kick, Side Shuffle, Wave March."
+  ]
+  title "NAO Dance Routine — Outdoor Garden"
+  basicTimeStep 40
+  contactProperties [
+    ContactProperties {
+      material1 "NAO foot material"
+      coulombFriction [ 7 ]
+      bounce 0.3
+      bounceVelocity 0.003
+    }
+  ]
+}
+
+Viewpoint {
+  orientation -0.3 0.2 0.93 1.8
+  position 0 -4 3
+  follow "NAO"
+}
+
+# Forest/nature outdoor background
+TexturedBackground {
+  texture "forest"
+  skybox FALSE
+}
+
+TexturedBackgroundLight {
+  texture "forest"
+}
+
+# ---- Garden ground — sandy natural surface ----
+Floor {
+  translation 0 0 0
+  size 10 10
+  tileSize 1 1
+  appearance SandyGround {
+  }
+}
+
+# ---- NAO Robot — centre of garden stage ----
+DEF NAO Nao {
+  translation 0 0.334 0
+  rotation 0 1 0 0
+  name "NAO"
+  controller "nao_dance3"
+  selfCollision FALSE
+  version "V5 (red)"
+}
