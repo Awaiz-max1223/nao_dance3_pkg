@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>nao_dance3_pkg</name>
+  <version>1.0.0</version>
+  <description>
+    NAO humanoid robot choreographed dance routine in an outdoor garden.
+    5 movements: Tai Chi opening, oscillating turns, double kick,
+    side shuffle combo, and a wave-march finale.
+  </description>
+  <maintainer email="aavayz@university.ac.uk">Aavayz Ahmed Khan</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <depend>rclpy</depend>
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
